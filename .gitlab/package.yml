@@ -1,6 +1,11 @@
 ---
 .package:
   stage: package
+  # Release and upstream pipelines only; .gitlab-ci.yml opts jobs into MRs.
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: never
+    - when: on_success
   needs:
     - patch
   script:
