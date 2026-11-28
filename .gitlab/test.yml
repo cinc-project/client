@@ -1,6 +1,11 @@
 ---
 .test:
   stage: test
+  # Release and upstream pipelines only; .gitlab-ci.yml opts jobs into MRs.
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: never
+    - when: on_success
   script:
     - /opt/cinc/bin/cinc-auditor exec test/integration/cinc-tests --no-distinct-exit --reporter cli junit:junit.xml
   artifacts:
@@ -68,6 +73,11 @@
 
 .test:windows:
   stage: test
+  # Release and upstream pipelines only; .gitlab-ci.yml opts jobs into MRs.
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: never
+    - when: on_success
   before_script:
     - ./scripts/install-cinc.ps1
   script:
