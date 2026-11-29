@@ -3,7 +3,7 @@
   stage: test
   # Release and upstream pipelines only; .gitlab-ci.yml opts jobs into MRs.
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: never
     - when: on_success
   script:
@@ -75,7 +75,7 @@
   stage: test
   # Release and upstream pipelines only; .gitlab-ci.yml opts jobs into MRs.
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: never
     - when: on_success
   before_script:
