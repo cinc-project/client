@@ -32,7 +32,11 @@ This is the interim rule until the project publishes its governance model.
 - EL 10, Ubuntu 26.04, macOS 26 x86_64, macOS 27 aarch64 and Windows are
   optional and manual. Play the package job first, then its test job.
 - After a macOS build, play the matching cleanup job.
-- Release and upstream-triggered pipelines still build every platform.
+- Release pipelines and runs triggered from outside a chef merge request still
+  build every platform.
+- A pipeline that a chef merge request triggers counts as a merge request
+  pipeline, because the trigger sets `MR_PIPELINE`. Play the optional jobs in
+  the downstream pipeline to test the other platforms.
 
 ## License
 
