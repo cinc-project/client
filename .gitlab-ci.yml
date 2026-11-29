@@ -28,7 +28,7 @@ workflow:
     # Run if we trigger a pipeline from another project (i.e. upstream/chef)
     - if: $CI_PIPELINE_SOURCE == "pipeline"
     # Run if this is a merge request
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
 
 include:
   - local: .gitlab/package.yml
@@ -189,7 +189,7 @@ package:centos-10:x86_64:
   variables:
     PLATFORM_VER: "10"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -205,7 +205,7 @@ package:centos-10:aarch64:
     PLATFORM_VER: "10"
     OMNIBUS_FIPS_MODE: "false"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -263,7 +263,7 @@ package:debian-13:x86_64:
   variables:
     PLATFORM_VER: "13"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: on_success
       allow_failure: false
     - when: on_success
@@ -340,7 +340,7 @@ package:macos-26:
     PLATFORM_VER: "26"
     OMNIBUS_FIPS_MODE: "false"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -365,7 +365,7 @@ package:macos-27:aarch64:
     PLATFORM_VER: "27"
     OMNIBUS_FIPS_MODE: "false"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -424,7 +424,7 @@ package:windows:
   variables:
     PLATFORM_VER: "2022"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -573,7 +573,7 @@ package:ubuntu-26.04:x86_64:
   variables:
     PLATFORM_VER: "26.04"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -589,7 +589,7 @@ package:ubuntu-26.04:aarch64:
     PLATFORM_VER: "26.04"
     OMNIBUS_FIPS_MODE: "false"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -614,11 +614,11 @@ security:build-scan:deb:
   variables:
     ARTIFACT_GLOB: "data/debian/*/*.deb"
   rules:
-    - if: $CI_PIPELINE_SOURCE == "web"
-    - if: $CI_PIPELINE_SOURCE == "pipeline"
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: on_success
       allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "pipeline"
     - when: never
 
 security:build-scan:rpm:
@@ -630,15 +630,15 @@ security:build-scan:rpm:
   variables:
     ARTIFACT_GLOB: "data/el/*/*.rpm"
   rules:
-    - if: $CI_PIPELINE_SOURCE == "web"
-    - if: $CI_PIPELINE_SOURCE == "pipeline"
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
       needs:
         - job: package:centos-10:x86_64
           artifacts: true
           optional: true
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "pipeline"
     - when: never
 
 # Test stage
@@ -752,7 +752,7 @@ test:centos-10:x86_64:
   variables:
     PLATFORM_VER: "10"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -768,7 +768,7 @@ test:centos-10:aarch64:
     PLATFORM_VER: "10"
     OMNIBUS_FIPS_MODE: "false"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -823,7 +823,7 @@ test:debian-13:x86_64:
   variables:
     PLATFORM_VER: "13"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: on_success
       allow_failure: false
     - when: on_success
@@ -896,7 +896,7 @@ test:macos-26:
   variables:
     PLATFORM_VER: "26"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -919,7 +919,7 @@ test:macos-27:aarch64:
   variables:
     PLATFORM_VER: "27"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -1085,7 +1085,7 @@ test:ubuntu-26.04:x86_64:
   variables:
     PLATFORM_VER: "26.04"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -1100,7 +1100,7 @@ test:ubuntu-26.04:aarch64:
   variables:
     PLATFORM_VER: "26.04"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -1128,7 +1128,7 @@ test:windows:
   variables:
     PLATFORM_VER: "2022"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: on_success
@@ -1293,7 +1293,7 @@ cleanup:macos-15:
   tags:
     - macos-15
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: never
     - when: always
 
@@ -1302,7 +1302,7 @@ cleanup:macos-15-aarch64:
   tags:
     - macos-15-aarch64
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: never
     - when: always
 
@@ -1311,7 +1311,7 @@ cleanup:macos-26:
   tags:
     - macos-26
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: always
@@ -1321,7 +1321,7 @@ cleanup:macos-26-aarch64:
   tags:
     - macos-26-aarch64
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: never
     - when: always
 
@@ -1330,7 +1330,7 @@ cleanup:macos-27-aarch64:
   tags:
     - macos-27-aarch64
   rules:
-    - if: $CI_MERGE_REQUEST_ID
+    - if: $CI_MERGE_REQUEST_ID || $MR_PIPELINE == "true"
       when: manual
       allow_failure: true
     - when: always
